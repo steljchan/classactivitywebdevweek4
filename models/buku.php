@@ -1,29 +1,34 @@
 <?php
-require_once __DIR__ . "/../interface/TampilData.php";
+require_once __DIR__ . "/Koleksi.php";
 
-class Buku implements TampilData {
-    protected $id;
-    protected $judul;
-    protected $penulis;
-    protected $penerbit;
-    protected $tahun;
-    protected $cover;
-    
+class Buku extends Koleksi {
+    private $penulis;
+    private $penerbit;
+    private $tahun;
+
     public function __construct($id, $judul, $penulis, $penerbit, $tahun, $cover) {
-        $this->id = $id;
-        $this->judul = $judul;
+        parent::__construct($id, $judul, $cover);
         $this->penulis = $penulis;
         $this->penerbit = $penerbit;
         $this->tahun = $tahun;
-        $this->cover = $cover;
     }
-    
+
+    // Getter & Setter
+    public function getPenulis() { return $this->penulis; }
+    public function setPenulis($penulis) { $this->penulis = $penulis; }
+
+    public function getPenerbit() { return $this->penerbit; }
+    public function setPenerbit($penerbit) { $this->penerbit = $penerbit; }
+
+    public function getTahun() { return $this->tahun; }
+    public function setTahun($tahun) { $this->tahun = $tahun; }
+
     public function tampilkanData() {
         echo "<div class='card'>
-                <img src='{$this->cover}' alt='{$this->judul}' class='cover'>
+                <img src='{$this->getCover()}' alt='{$this->getJudul()}' class='cover'>
                 <div class='info'>
-                    <h3>{$this->judul}</h3>
-                    <p><b>ID:</b> {$this->id}</p>
+                    <h3>{$this->getJudul()}</h3>
+                    <p><b>ID:</b> {$this->getId()}</p>
                     <p><b>Penulis:</b> {$this->penulis}</p>
                     <p><b>Penerbit:</b> {$this->penerbit}</p>
                     <p><b>Tahun:</b> {$this->tahun}</p>

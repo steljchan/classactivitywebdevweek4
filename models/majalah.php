@@ -1,27 +1,29 @@
 <?php
-require_once __DIR__ . "/../interface/TampilData.php";
+require_once __DIR__ . "/Koleksi.php";
 
-class Majalah implements TampilData {
-    private $id;
-    private $judul;
+class Majalah extends Koleksi {
     private $edisi;
     private $penerbit;
-    private $cover;
 
     public function __construct($id, $judul, $edisi, $penerbit, $cover) {
-        $this->id = $id;
-        $this->judul = $judul;
+        parent::__construct($id, $judul, $cover);
         $this->edisi = $edisi;
         $this->penerbit = $penerbit;
-        $this->cover = $cover;
     }
+
+    // Getter & Setter
+    public function getEdisi() { return $this->edisi; }
+    public function setEdisi($edisi) { $this->edisi = $edisi; }
+
+    public function getPenerbit() { return $this->penerbit; }
+    public function setPenerbit($penerbit) { $this->penerbit = $penerbit; }
 
     public function tampilkanData() {
         echo "<div class='card majalah'>
-                <img src='{$this->cover}' alt='{$this->judul}' class='cover'>
+                <img src='{$this->getCover()}' alt='{$this->getJudul()}' class='cover'>
                 <div class='info'>
-                    <h3>{$this->judul} <span class='tag'>Majalah</span></h3>
-                    <p><b>ID:</b> {$this->id}</p>
+                    <h3>{$this->getJudul()} <span class='tag'>Majalah</span></h3>
+                    <p><b>ID:</b> {$this->getId()}</p>
                     <p><b>Edisi:</b> {$this->edisi}</p>
                     <p><b>Penerbit:</b> {$this->penerbit}</p>
                 </div>
